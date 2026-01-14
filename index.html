@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Modern - Guide Éducatif</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-code"></i>
+                <h1>JS Master</h1>
+            </div>
+            <p class="tagline">Guide complet des concepts JavaScript modernes - ES6, DOM, Async/Await, Fetch API</p>
+            
+            <nav>
+                <button class="nav-btn active" data-section="es6">
+                    <i class="fas fa-star"></i> ES6+
+                </button>
+                <button class="nav-btn" data-section="dom">
+                    <i class="fas fa-mouse-pointer"></i> DOM
+                </button>
+                <button class="nav-btn" data-section="async">
+                    <i class="fas fa-bolt"></i> Async/Await
+                </button>
+                <button class="nav-btn" data-section="fetch">
+                    <i class="fas fa-cloud"></i> Fetch API
+                </button>
+                <button class="nav-btn" data-section="exercices">
+                    <i class="fas fa-pencil-alt"></i> Exercices
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Section ES6 -->
+        <section id="es6" class="section active">
+            <h2><i class="fas fa-star"></i> Fonctionnalités ES6+</h2>
+            <p class="section-description">Les nouvelles fonctionnalités introduites dans ECMAScript 2015 et versions ultérieures.</p>
+            
+            <div class="cards-container">
+                <div class="card">
+                    <h3><i class="fas fa-arrow-right"></i> Let & Const</h3>
+                    <p>Déclaration de variables avec portée de bloc. <code>let</code> est réassignable, <code>const</code> est constant.</p>
+                    <div class="code-block">
+                        <pre><code>let variable = "modifiable";
+const constante = "immuable";</code></pre>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-arrows-alt-h"></i> Arrow Functions</h3>
+                    <p>Syntaxe concise pour les fonctions, avec liaison lexicale de <code>this</code>.</p>
+                    <div class="code-block">
+                        <pre><code>// Fonction classique
+function add(a, b) {
+    return a + b;
+}
+
+// Arrow function
+const add = (a, b) => a + b;</code></pre>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-box-open"></i> Destructuring</h3>
+                    <p>Extraire des valeurs d'objets ou tableaux dans des variables distinctes.</p>
+                    <div class="code-block">
+                        <pre><code>// Destructuring d'objet
+const {nom, age} = utilisateur;
+
+// Destructuring de tableau
+const [premier, second] = tableau;</code></pre>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-expand-arrows-alt"></i> Spread & Rest</h3>
+                    <p>Spread étale les éléments, Rest rassemble les éléments restants.</p>
+                    <div class="code-block">
+                        <pre><code>// Spread operator
+const nouveauTableau = [...ancienTableau, nouvelElement];
+
+// Rest parameter
+function somme(...nombres) {
+    return numbers.reduce((total, n) => total + n);
+}</code></pre>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-layer-group"></i> Classes</h3>
+                    <p>Syntaxe orientée objet avec héritage, constructeurs et méthodes.</p>
+                    <div class="code-block">
+                        <pre><code>class Personne {
+    constructor(nom) {
+        this.nom = nom;
+    }
+    
+    saluer() {
+        return `Bonjour, je suis ${this.nom}`;
+    }
+}</code></pre>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-bolt"></i> Modules</h3>
+                    <p>Import et export de fonctions, classes et variables entre fichiers.</p>
+                    <div class="code-block">
+                        <pre><code>// Export
+export const maFonction = () => { ... };
+export default maClasse;
+
+// Import
+import { maFonction } from './module.js';
+import MaClasse from './module.js';</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section DOM -->
+        <section id="dom" class="section">
+            <h2><i class="fas fa-mouse-pointer"></i> Manipulation du DOM</h2>
+            <p class="section-description">Interaction avec les éléments HTML de la page (Document Object Model).</p>
+            
+            <div class="cards-container">
+                <div class="card">
+                    <h3><i class="fas fa-search"></i> Sélection d'éléments</h3>
+                    <p>Différentes méthodes pour sélectionner des éléments du DOM.</p>
+                    <div class="code-block">
+                        <pre><code>// Par ID
+const element = document.getElementById('monId');
+
+// Par classe
+const elements = document.getElementsByClassName('maClasse');
+
+// Par sélecteur CSS
+const element = document.querySelector('#monId .maClasse');
+const elements = document.querySelectorAll('.maClasse');</code></pre>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-edit"></i> Modification de contenu</h3>
+                    <p>Changer le contenu, les attributs et les styles des éléments.</p>
+                    <div class="code-block">
+                        <pre><code>// Modifier le contenu
+element.textContent = 'Nouveau texte';
+element.innerHTML = '&lt;strong&gt;Texte formaté&lt;/strong&gt;';
+
+// Modifier les attributs
+element.setAttribute('data-info', 'valeur');
+element.classList.add('nouvelle-classe');
+
+// Modifier le style
+element.style.color = 'blue';
+element.style.fontSize = '20px';</code></pre>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-plus-circle"></i> Création d'éléments</h3>
+                    <p>Créer de nouveaux éléments et les ajouter au DOM.</p>
+                    <div class="code-block">
+                        <pre><code>// Créer un élément
+const nouveauDiv = document.createElement('div');
+nouveauDiv.textContent = 'Nouvel élément';
+
+// Ajouter au DOM
+document.body.appendChild(nouveauDiv);
+parentElement.insertBefore(nouveauDiv, elementReference);
+
+// Supprimer un élément
+element.remove();</code></pre>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-hand-pointer"></i> Gestion d'événements</h3>
+                    <p>Réagir aux actions de l'utilisateur (clics, saisie, etc.).</p>
+                    <div class="code-block">
+                        <pre><code>// Ajouter un écouteur d'événement
+element.addEventListener('click', (event) => {
+    console.log('Élément cliqué!', event.target);
+});
+
+// Événements communs
+// click, mouseover, mouseout, keydown, keyup, input, change, submit</code></pre>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-sync-alt"></i> Traversée du DOM</h3>
+                    <p>Naviguer entre les éléments parents, enfants et frères.</p>
+                    <div class="code-block">
+                        <pre><code>// Accéder aux relations
+element.parentNode;
+element.children;
+element.firstElementChild;
+element.lastElementChild;
+element.nextElementSibling;
+element.previousElementSibling;</code></pre>
+                    </div>
+                </div>
+                
+                <div class="card interactive-card">
+                    <h3><i class="fas fa-gamepad"></i> Zone Interactive</h3>
+                    <p>Cliquez sur les boutons pour tester la manipulation du DOM.</p>
+                    <div class="interactive-zone" id="dom-interactive">
+                        <div class="color-box" id="color-box"></div>
+                        <p id="counter-text">Compteur: <span id="counter">0</span></p>
+                        <div class="buttons">
+                            <button id="change-color">Changer Couleur</button>
+                            <button id="increment">Incrémenter</button>
+                            <button id="add-element">Ajouter Élément</button>
+                            <button id="reset">Réinitialiser</button>
+                        </div>
+                        <div id="element-container"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section Async/Await -->
+        <section id="async" class="section">
+            <h2><i class="fas fa-bolt"></i> Async/Await</h2>
+            <p class="section-description">Gérer les opérations asynchrones de manière synchrone et lisible.</p>
+            
+            <div class="cards-container">
+                <div class="card">
+                    <h3><i class="fas fa-clock"></i> Promesses (Promises)</h3>
+                    <p>Les promesses représentent une valeur disponible maintenant, plus tard ou jamais.</p>
+                    <div class="code-block">
+                        <pre><code>const maPromesse = new Promise((resolve, reject) => {
+    // Opération asynchrone
+    if (succes) {
+        resolve(valeur);
+    } else {
+        reject(erreur);
+    }
+});
+
+maPromesse
+    .then(resultat => console.log(resultat))
+    .catch(erreur => console.error(erreur));</code></pre>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-hourglass-half"></i> Async Functions</h3>
+                    <p>Les fonctions async retournent toujours une promesse.</p>
+                    <div class="code-block">
+                        <pre><code>async function obtenirDonnees() {
+    return "Données";
+}
+
+// Équivalent à:
+function obtenirDonnees() {
+    return Promise.resolve("Données");
+}</code></pre>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-pause"></i> Await Operator</h3>
+                    <p><code>await</code> pause l'exécution jusqu'à ce que la promesse soit résolue.</p>
+                    <div class="code-block">
+                        <pre><code>async function afficherDonnees() {
+    try {
+        const donnees = await obtenirDonnees();
+        console.log(donnees);
+    } catch (erreur) {
+        console.error(erreur);
+    }
+}</code></pre>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-tasks"></i> Gestion d'erreurs</h3>
+                    <p>Utiliser try/catch pour gérer les erreurs dans le code asynchrone.</p>
+                    <div class="code-block">
+                        <pre><code>async function traitement() {
+    try {
+        const resultat1 = await etape1();
+        const resultat2 = await etape2(resultat1);
+        return resultat2;
+    } catch (erreur) {
+        console.error("Échec:", erreur);
+        // Fournir une valeur par défaut
+        return valeurParDefaut;
+    }
+}</code></pre>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-running"></i> Exécution parallèle</h3>
+                    <p>Exécuter plusieurs promesses en parallèle pour améliorer les performances.</p>
+                    <div class="code-block">
+                        <pre><code>async function obtenirTout() {
+    // Exécution séquentielle (lente)
+    const a = await tacheA();
+    const b = await tacheB();
+    
+    // Exécution parallèle (rapide)
+    const [a, b] = await Promise.all([tacheA(), tacheB()]);
+    
+    return { a, b };
+}</code></pre>
+                    </div>
+                </div>
+                
+                <div class="card interactive-card">
+                    <h3><i class="fas fa-hourglass-end"></i> Simulateur Async</h3>
+                    <p>Testez les opérations asynchrones avec différents délais.</p>
+                    <div class="interactive-zone" id="async-interactive">
+                        <div class="status-box" id="async-status">
+                            <p>En attente d'opérations...</p>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-bar" id="progress-bar"></div>
+                        </div>
+                        <div class="buttons">
+                            <button id="start-single">Démarrer tâche simple</button>
+                            <button id="start-parallel">Tâches parallèles</button>
+                            <button id="start-sequence">Séquence de tâches</button>
+                            <button id="reset-async">Réinitialiser</button>
+                        </div>
+                        <div class="log" id="async-log"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section Fetch API -->
+        <section id="fetch" class="section">
+            <h2><i class="fas fa-cloud"></i> Fetch API</h2>
+            <p class="section-description">Effectuer des requêtes HTTP pour échanger des données avec des serveurs.</p>
+            
+            <div class="cards-container">
+                <div class="card">
+                    <h3><i class="fas fa-download"></i> Requête GET</h3>
+                    <p>Récupérer des données depuis un serveur ou une API.</p>
+                    <div class="code-block">
+                        <pre><code>async function obtenirDonnees() {
+    try {
+        const reponse = await fetch('https://api.exemple.com/data');
+        if (!reponse.ok) {
+            throw new Error(`Erreur HTTP: ${reponse.status}`);
+        }
+        const donnees = await reponse.json();
+        return donnees;
+    } catch (erreur) {
+        console.error('Erreur de récupération:', erreur);
+    }
+}</code></pre>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-upload"></i> Requête POST</h3>
+                    <p>Envoyer des données à un serveur pour création ou traitement.</p>
+                    <div class="code-block">
+                        <pre><code>async function envoyerDonnees(donnees) {
+    try {
+        const reponse = await fetch('https://api.exemple.com/data', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(donnees)
+        });
+        
+        const resultat = await reponse.json();
+        return resultat;
+    } catch (erreur) {
+        console.error('Erreur d\'envoi:', erreur);
+    }
+}</code></pre>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-cogs"></i> Options de requête</h3>
+                    <p>Configurer les requêtes avec différentes options et en-têtes.</p>
+                    <div class="code-block">
+                        <pre><code>const options = {
+    method: 'PUT', // GET, POST, PUT, DELETE, etc.
+    headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer token123'
+    },
+    body: JSON.stringify({cle: 'valeur'}),
+    mode: 'cors', // cors, no-cors, same-origin
+    cache: 'no-cache', // default, no-cache, reload, etc.
+    credentials: 'include' // include, same-origin, omit
+};</code></pre>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-hand-paper"></i> Gestion des erreurs</h3>
+                    <p>Gérer les différents types d'erreurs dans les requêtes Fetch.</p>
+                    <div class="code-block">
+                        <pre><code>async function requeteSecurisee(url) {
+    try {
+        const reponse = await fetch(url);
+        
+        // Vérifier le statut HTTP
+        if (!reponse.ok) {
+            throw new Error(`Erreur ${reponse.status}: ${reponse.statusText}`);
+        }
+        
+        // Vérifier le type de contenu
+        const contentType = reponse.headers.get('content-type');
+        if (!contentType.includes('application/json')) {
+            throw new Error('Format de réponse non supporté');
+        }
+        
+        return await reponse.json();
+    } catch (erreur) {
+        console.error('Échec de la requête:', erreur);
+        throw erreur; // Propager l'erreur
+    }
+}</code></pre>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-users"></i> API Publiques</h3>
+                    <p>Exemples d'APIs publiques gratuites pour s'entraîner.</p>
+                    <div class="code-block">
+                        <pre><code>// Quelques APIs publiques:
+// 1. JSONPlaceholder - Données de test
+//    https://jsonplaceholder.typicode.com
+
+// 2. Dog API - Images de chiens
+//    https://dog.ceo/api
+
+// 3. OpenWeatherMap - Données météo
+//    https://openweathermap.org/api
+
+// 4. REST Countries - Informations sur les pays
+//    https://restcountries.com</code></pre>
+                    </div>
+                </div>
+                
+                <div class="card interactive-card">
+                    <h3><i class="fas fa-satellite-dish"></i> Simulateur Fetch</h3>
+                    <p>Testez des requêtes Fetch avec différentes APIs publiques.</p>
+                    <div class="interactive-zone" id="fetch-interactive">
+                        <div class="api-selector">
+                            <label for="api-select">Choisir une API:</label>
+                            <select id="api-select">
+                                <option value="jsonplaceholder">JSONPlaceholder (posts)</option>
+                                <option value="dog">Dog API (images)</option>
+                                <option value="countries">REST Countries (pays)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="buttons">
+                            <button id="fetch-data">Récupérer des données</button>
+                            <button id="clear-fetch">Effacer les résultats</button>
+                        </div>
+                        
+                        <div class="status" id="fetch-status">
+                            <p>Prêt à faire une requête...</p>
+                        </div>
+                        
+                        <div class="results" id="fetch-results"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section Exercices -->
+        <section id="exercices" class="section">
+            <h2><i class="fas fa-pencil-alt"></i> Exercices Pratiques</h2>
+            <p class="section-description">Pratiquez vos compétences JavaScript avec ces exercices interactifs.</p>
+            
+            <div class="cards-container">
+                <div class="card exercise-card">
+                    <h3><i class="fas fa-code"></i> Exercice 1: Calculatrice</h3>
+                    <p>Créez une calculatrice simple qui additionne, soustrait, multiplie et divise.</p>
+                    <div class="exercise-area">
+                        <div class="calculator">
+                            <input type="number" id="num1" placeholder="Premier nombre" value="10">
+                            <select id="operator" title="Opérateur" aria-label="Opérateur">
+                                <option value="+">+</option>
+                                <option value="-">-</option>
+                                <option value="*">×</option>
+                                <option value="/">÷</option>
+                            </select>
+                            <input type="number" id="num2" placeholder="Deuxième nombre" value="5">
+                            <button id="calculate">Calculer</button>
+                            <div class="result" id="calc-result">Résultat: -</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card exercise-card">
+                    <h3><i class="fas fa-list"></i> Exercice 2: Liste de tâches</h3>
+                    <p>Créez une liste de tâches interactive avec ajout, suppression et marquage.</p>
+                    <div class="exercise-area">
+                        <div class="todo-app">
+                            <div class="todo-input">
+                                <input type="text" id="todo-input" placeholder="Nouvelle tâche...">
+                                <button id="add-todo">Ajouter</button>
+                            </div>
+                            <ul id="todo-list">
+                                <li class="todo-item">
+                                    <span class="todo-text">Apprendre JavaScript ES6</span>
+                                    <button class="delete-todo">×</button>
+                                </li>
+                                <li class="todo-item completed">
+                                    <span class="todo-text">Créer un site web moderne</span>
+                                    <button class="delete-todo">×</button>
+                                </li>
+                            </ul>
+                            <div class="todo-stats">
+                                <span id="todo-count">2 tâches</span>
+                                <button id="clear-completed">Effacer terminées</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card exercise-card">
+                    <h3><i class="fas fa-palette"></i> Exercice 3: Générateur de couleur</h3>
+                    <p>Générez des couleurs aléatoires et affichez leurs valeurs RGB/HEX.</p>
+                    <div class="exercise-area">
+                        <div class="color-generator">
+                            <div class="color-display" id="color-display"></div>
+                            <div class="color-values">
+                                <p>RGB: <span id="rgb-value">rgb(255, 255, 255)</span></p>
+                                <p>HEX: <span id="hex-value">#FFFFFF</span></p>
+                            </div>
+                            <button id="generate-color">Générer une couleur</button>
+                            <button id="copy-hex">Copier HEX</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card exercise-card">
+                    <h3><i class="fas fa-question-circle"></i> Exercice 4: Quiz JavaScript</h3>
+                    <p>Testez vos connaissances avec ce quiz sur JavaScript.</p>
+                    <div class="exercise-area">
+                        <div class="quiz">
+                            <div class="question" id="quiz-question">
+                                Quelle méthode utilise-t-on pour convertir une chaîne JSON en objet JavaScript?
+                            </div>
+                            <div class="answers" id="quiz-answers">
+                                <button class="answer-btn" data-correct="true">JSON.parse()</button>
+                                <button class="answer-btn">JSON.stringify()</button>
+                                <button class="answer-btn">JSON.convert()</button>
+                                <button class="answer-btn">JSON.decode()</button>
+                            </div>
+                            <div class="quiz-result" id="quiz-result"></div>
+                            <button id="next-question">Question suivante</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-graduation-cap"></i> JS Master</h3>
+                    <p>Guide éducatif pour maîtriser JavaScript moderne. Parfait pour les débutants et développeurs intermédiaires.</p>
+                </div>
+                <div class="footer-section">
+                    <h3><i class="fas fa-link"></i> Ressources</h3>
+                    <ul>
+                        <li><a href="https://developer.mozilla.org/fr/docs/Web/JavaScript" target="_blank" rel="noopener">MDN JavaScript</a></li>
+                        <li><a href="https://javascript.info/" target="_blank" rel="noopener">JavaScript.info</a></li>
+                        <li><a href="https://fr.javascript.info/" target="_blank" rel="noopener">JavaScript.info (FR)</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3><i class="fas fa-code"></i> Concepts</h3>
+                    <ul>
+                        <li>ES6+ Syntax</li>
+                        <li>Manipulation DOM</li>
+                        <li>Async/Await</li>
+                        <li>Fetch API</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Projet éducatif créé pour l'apprentissage de JavaScript moderne | <span id="current-year">2023</span></p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
